@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Welcome</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f5f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #4a76b8;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #3d659b;
+        }
+
+        .logout-btn {
+            background-color: #d9534f;
+        }
+
+        .logout-btn:hover {
+            background-color: #b94642;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Welcome, <span th:text="${username}"></span>!</h2>
+
+    <form action="/feedback" method="get">
+        <button type="submit">Give Feedback</button>
+    </form>
+
+    <form action="/view-feedback" method="get">
+        <button type="submit">View My Feedback</button>
+    </form>
+
+    <form action="/logout" method="get">
+        <button class="logout-btn" type="submit">Logout</button>
+    </form>
+</div>
+</body>
+</html>

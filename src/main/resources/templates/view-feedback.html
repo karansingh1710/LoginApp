@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Your Feedback</title>
+</head>
+<body>
+<h2>Your Feedback</h2>
+
+<div th:if="${feedback != null}">
+  <p><b>Feedback:</b></p>
+  <p th:text="${feedback.comments}"></p>
+  <form action="/feedback" method="get">
+    <button type="submit">Edit Feedback</button>
+  </form>
+</div>
+
+<div th:if="${feedback == null}">
+  <p>No feedback found. Please submit one.</p>
+  <form action="/feedback" method="get">
+    <button type="submit">Give Feedback</button>
+  </form>
+</div>
+
+<form action="/welcome" method="get">
+  <button type="submit">Back to Home</button>
+</form>
+</body>
+</html>
